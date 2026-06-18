@@ -241,6 +241,18 @@
       border-radius: 999px;
     }
 
+    .top-banner {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      max-width: 980px;
+      height: auto;
+      margin: 26px auto 0;
+      border: 0;
+      box-shadow: 0 14px 28px rgba(73, 43, 16, 0.16);
+    }
+
     .fire {
       position: relative;
       z-index: 1;
@@ -545,6 +557,10 @@
         border-radius: 0 0 30px 30px;
       }
 
+      .top-banner {
+        width: min(100vw, 980px);
+      }
+
       .controls {
         padding: 22px 26px 16px;
         border-radius: 0 0 24px 24px;
@@ -613,10 +629,7 @@
       <h1 class="hero-title">Festa Junina <span>APAE 2026</span></h1>
       <p class="subtitle">Tabela de Preços</p>
       <p class="support">Confira os valores e aproveite nossa festa!</p>
-      <div class="fire" aria-hidden="true">
-        <span class="flame"></span>
-        <span class="logs"></span>
-      </div>
+      <img class="top-banner" src="assets/jantar-italiano-banner.jpg" alt="Jantar Italiano na APAE de Pedreira, 08 de agosto, sábado, a partir das 19h, valor R$ 80 por pessoa">
     </header>
 
     <section class="controls" aria-label="Busca e categorias">
@@ -734,10 +747,11 @@
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
         activeCategory = button.dataset.filter;
+        searchInput.value = "";
         buttons.forEach((item) => item.classList.toggle("is-active", item === button));
         applyFilters();
 
-        if (activeCategory !== "todos" && !searchInput.value.trim()) {
+        if (activeCategory !== "todos") {
           document.querySelector(`#${activeCategory}`).scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
